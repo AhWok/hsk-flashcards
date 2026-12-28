@@ -1,0 +1,42 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1">
+  <title>HSK Flashcards</title>
+  <link rel="stylesheet" href="css/style.css">
+</head>
+<body>
+  <main>
+    <header>
+      <h1>HSK Flashcards</h1>
+      <div id="language-toggle">
+        <button id="lang-en">English</button>
+        <button id="lang-vi">Tiếng Việt</button>
+      </div>
+    </header>
+
+    <p id="progress"></p>
+
+    <section id="card">
+      <p id="hanzi"></p>
+      <p id="pinyin"></p>
+      <div id="answer" hidden>
+        <p id="pos"></p>
+        <p id="meaning"></p>
+        <p id="example-hanzi"></p>
+        <p id="example-pinyin"></p>
+        <p id="example-translation"></p>
+      </div>
+    </section>
+
+    <div class="controls">
+      <button id="flip">Show answer</button>
+      <button id="next">Next card</button>
+    </div>
+  </main>
+
+  <script src="js/cards-data.js"></script>
+  <script src="js/app.js"></script>
+</body>
+</html>
