@@ -100,7 +100,8 @@ button:disabled {
   color: var(--navy-soft);
 }
 
-#answer[hidden] {
+#answer[hidden],
+#rating[hidden] {
   display: none;
 }
 

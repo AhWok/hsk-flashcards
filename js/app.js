@@ -1,6 +1,6 @@
 const hanziEl = document.getElementById("hanzi");
 const pinyinEl = document.getElementById("pinyin");
-const answerEl = document.getElementById("answer");
+const answerContainer = document.getElementById("answer");
 const posEl = document.getElementById("pos");
 const meaningEl = document.getElementById("meaning");
 const flipBtn = document.getElementById("flip");
@@ -11,7 +11,14 @@ const exTransEl = document.getElementById("example-translation");
 const progEl = document.getElementById("progress");
 const langEnBtn = document.getElementById("lang-en");
 const langViBtn = document.getElementById("lang-vi");
+const controlsContainer = document.getElementById("controls");
+const ratingContainer = document.getElementById("rating");
+const rememberedBtn = document.getElementById("remembered");
+const forgotBtn = document.getElementById("forgot");
 
+
+const INTERVALS = [0, 1, 3, 7, 14, 30];
+const progress = {};
 let currentIndex = 0;
 let language = "en";
 
@@ -21,7 +28,8 @@ function showQuestion(){
     hanziEl.textContent = card.hanzi;
     pinyinEl.textContent = card.pinyin;
     progEl.textContent = `Card ${currentIndex + 1} of ${CARDS.length}`;
-    answerEl.hidden = true;
+    answerContainer.hidden = true;
+    ratingContainer.hidden = true;
 }
 
 function showAnswer(){
@@ -32,7 +40,8 @@ function showAnswer(){
     exHanziEl.textContent = card.example.hanzi;
     exPinyinEl.textContent = card.example.pinyin;
     exTransEl.textContent = card.example[language];
-    answerEl.hidden = false;
+    answerContainer.hidden = false;
+    ratingContainer.hidden = false;
 }
 
 function showNextCard(){
@@ -48,9 +57,25 @@ function updateLanguageButtons(){
 function changeLanguage(newLanguage){
     language = newLanguage;
     updateLanguageButtons();
-    if(!answerEl.hidden){
+    if(!answerContainer.hidden){
         showAnswer();
     }
+}
+
+function recordResult(remembered){
+    const card = CARDS[currentIndex];
+
+    let box = 0;
+    if(progress[card.id]){
+        box = progress[card.id].box;
+    }
+
+    box = remembered ? box + 1 : 0;
+    box = Math.min(box, INTERVALS.length - 1);
+
+    progress[card.id] = {box: box};
+    console.log(progress);
+    showNextCard();
 }
 
 showQuestion();
@@ -61,4 +86,7 @@ nextBtn.addEventListener("click", showNextCard);
 
 langEnBtn.addEventListener("click", () => changeLanguage("en"));
 langViBtn.addEventListener("click", () => changeLanguage("vi"));
+
+rememberedBtn.addEventListener("click", () => recordResult(true));
+forgotBtn.addEventListener("click", () => recordResult(false));
 
