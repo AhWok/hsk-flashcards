@@ -18,7 +18,6 @@ const forgotBtn = document.getElementById("forgot");
 
 
 const INTERVALS = [0, 1, 3, 7, 14, 30];
-const progress = {};
 let currentIndex = 0;
 let language = "en";
 
@@ -74,10 +73,24 @@ function recordResult(remembered){
     box = Math.min(box, INTERVALS.length - 1);
 
     progress[card.id] = {box: box};
+    saveProgress();
     console.log(progress);
     showNextCard();
 }
 
+const STORAGE_KEY = "hskProgress";
+function loadProgress(){
+    const tempItem = localStorage.getItem(STORAGE_KEY);
+    if(tempItem === null)
+        return {};
+    return JSON.parse(tempItem);
+}
+
+function saveProgress(){
+    localStorage.setItem(STORAGE_KEY, JSON.stringify(progress));
+}
+
+const progress = loadProgress();
 showQuestion();
 updateLanguageButtons();
 flipBtn.addEventListener("click", showAnswer);
