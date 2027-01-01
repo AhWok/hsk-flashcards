@@ -13,14 +13,18 @@ const langEnBtn = document.getElementById("lang-en");
 const langViBtn = document.getElementById("lang-vi");
 const controlsContainer = document.getElementById("controls");
 const ratingContainer = document.getElementById("rating");
+const cardContainer = document.getElementById("card");
 const rememberedBtn = document.getElementById("remembered");
 const forgotBtn = document.getElementById("forgot");
+const doneEl = document.getElementById("done-message");
 
 
 const INTERVALS = [0, 1, 3, 7, 14, 30];
-let currentIndex = 0;
+//Starts from the index -1
+let currentIndex = -1;
 let language = "en";
 
+//Basic operations (Card flipping):
 function showQuestion(){
     const card = CARDS[currentIndex];
     flipBtn.disabled = false;
@@ -44,10 +48,29 @@ function showAnswer(){
 }
 
 function showNextCard(){
-    currentIndex = (currentIndex + 1) % CARDS.length;
+    if(!CARDS.some(isDue)){
+        showDailyBadge();
+        return;
+    }
+    do{
+        currentIndex = (currentIndex + 1) % CARDS.length;
+    }
+    while(!isDue(CARDS[currentIndex]));
     showQuestion();
 }
 
+//Banners/Badges:
+function showDailyBadge(){
+    doneEl.hidden = false;
+    answerContainer.hidden = true;
+    ratingContainer.hidden = true;
+    cardContainer.hidden = true;
+    controlsContainer.hidden = true;
+    progEl.hidden = true;
+    console.log("All finished!");
+}
+
+//Language customisation:
 function updateLanguageButtons(){
     langEnBtn.classList.toggle("active", language === "en");
     langViBtn.classList.toggle("active", language === "vi");
@@ -61,6 +84,22 @@ function changeLanguage(newLanguage){
     }
 }
 
+//Daily reminder:
+function todayString(){
+    return new Date().toLocaleDateString("en-CA");
+}
+
+function dayAfter(days){
+    const date = new Date();
+    date.setDate(date.getDate() + days);
+    return date.toLocaleDateString("en-CA");
+}
+
+function isDue(card){
+    return !progress[card.id] || progress[card.id].nextReview <= todayString();
+}
+
+//Local storage operations:
 function recordResult(remembered){
     const card = CARDS[currentIndex];
 
@@ -72,9 +111,9 @@ function recordResult(remembered){
     box = remembered ? box + 1 : 0;
     box = Math.min(box, INTERVALS.length - 1);
 
-    progress[card.id] = {box: box};
+    progress[card.id] = {box: box, nextReview: dayAfter(INTERVALS[box])};
     saveProgress();
-    console.log(progress);
+    // console.log(progress);
     showNextCard();
 }
 
@@ -91,7 +130,13 @@ function saveProgress(){
 }
 
 const progress = loadProgress();
-showQuestion();
+
+//Daily methods:
+doneEl.hidden = true;
+cardContainer.hidden = false;
+controlsContainer.hidden = false;
+progEl.hidden = false;
+showNextCard();
 updateLanguageButtons();
 flipBtn.addEventListener("click", showAnswer);
 

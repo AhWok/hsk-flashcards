@@ -100,9 +100,8 @@ button:disabled {
   color: var(--navy-soft);
 }
 
-#answer[hidden],
-#rating[hidden] {
-  display: none;
+[hidden] {
+  display: none !important;
 }
 
 #answer {
