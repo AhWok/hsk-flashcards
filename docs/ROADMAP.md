@@ -12,10 +12,10 @@ This is a living plan. Dates are targets, not promises, and the order can change
 
 ## v0.2: Remembering and scheduling (target: early January)
 
-- [ ] Mark a card as remembered or forgotten
-- [ ] Save progress in `localStorage`
-- [ ] Review schedule: cards I forget come back sooner, cards I remember come back later
-- [ ] Unit tests for the scheduling logic
+- [x] Mark a card as remembered or forgotten
+- [x] Save progress in `localStorage`
+- [x] Review schedule: cards I forget come back sooner, cards I remember come back later
+- [x] Unit tests for the scheduling logic
 
 ## v0.3: Daily routine (target: mid January)
 

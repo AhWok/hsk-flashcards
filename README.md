@@ -8,12 +8,15 @@ A small web app for self-learners to review HSK vocabulary with spaced repetitio
 
 I am learning Chinese on my own. Good flashcard tools already exist, but I wanted to build one around my own routine: short daily sessions, example sentences with word types, and a review schedule I understand and can change. It is also a project to practise JavaScript and software design.
 
-## Implemented (v0.1)
+## Implemented (v0.2)
 
 - Card flip: see a word, then reveal the answer
 - Meanings in English or Vietnamese
 - Word type and an example sentence with pinyin and translation
-- 17 hand-written starter cards and a card counter
+- 50 starter cards (HSK 2.0 levels 1–2) and a card counter
+- Mark cards as remembered or forgotten with Leitner-box scheduling (`[0, 1, 3, 7, 14, 30]` days)
+- Progress saved in the browser with `localStorage`
+- Daily completion banner when all due cards are reviewed
 
 ![Screenshot of version 0.1](docs/screenshots/v0.1.png)
 
